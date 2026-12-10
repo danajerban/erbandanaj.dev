@@ -41,7 +41,7 @@ const HOLD = ANIMATION_CONSTANTS.DISSOLVE_START;
 
 // Safari's bars (iOS 26 paints them in the page's background-color) and
 // Chrome Android's theme-color: the sky's top stop at each rest. Home's is
-// repeated as literals in index.css (--scene-bar-color) and index.html's
+// repeated as literals in index.css (--scene-bar-color) and playground/coast/index.html's
 // theme-color, which paint before this chunk loads
 const HOME_BAR = "#e4a39d";
 const BAR = [HOME_BAR, "#b48fa6", "#2c3c76", "#0b1231"].map((hex) => parseInt(hex.slice(1), 16));

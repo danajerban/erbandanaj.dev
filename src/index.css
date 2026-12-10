@@ -1,5 +1,5 @@
 /* "Roboto Slab" (self-hosted) is declared once, in the inline splash <style>
-   in index.html — the splash needs it before this stylesheet arrives. */
+   in playground/coast/index.html — the splash needs it before this stylesheet arrives. */
 
 :root {
   --primary-color: #4668ee;
@@ -7,7 +7,7 @@
      base, with the sun's deep red warmth spread along the horizon round the
      3D sun (--scene-sun-x/-y mirror SUN_SCREEN in src/lib/sky.js, and
      --scene-sun-rx/-ry scale with Experience.jsx's SUN_SCALE; the mobile
-     block below moves them). The index.html splash repeats the resolved gradient as
+     block below moves them). The playground/coast/index.html splash repeats the resolved gradient as
      literals — it paints before this file arrives — so change the two
      together. */
   --scene-sky-color: #efc5b8;
@@ -16,7 +16,7 @@
   --scene-floor-color: #f1cabb;
   /* The page's own color, which Safari (iOS 26) gives its top and bottom
      bars, live: the sky at the top edge (measured on an iPhone). The
-     theme-color in index.html repeats it. Along the scroll TimeOfDay writes
+     theme-color in playground/coast/index.html repeats it. Along the scroll TimeOfDay writes
      the evening's colour straight into html's and body's background-color. */
   --scene-bar-color: #e4a39d;
   --scene-sun-x: 85.5%;
@@ -181,7 +181,7 @@ a {
    any gap between this unit and the stride accumulates per section. On iOS
    Safari dvh < lvh (dynamic toolbar), so a 100dvh section drifted up by
    i*(lvh-dvh) for section i, pushing content out of view. Must come AFTER
-   the 100dvh base rules to win on source order. The index.html splash
+   the 100dvh base rules to win on source order. The playground/coast/index.html splash
    repeats this gate for its canvas units. */
 @supports (height: 100lvh) and (-webkit-touch-callout: none) {
   @media (max-width: 990px) and (orientation: portrait) and (not (min-width: 600px)) {
@@ -932,7 +932,7 @@ html[data-sky="night"] :is(.skill, .project, .contact, .menu__buttons--glass) {
 /* Chrome compiles a GPU pipeline the first time it paints a kind of draw,
    ~120 ms each on a cold cache, blocking the frame: the sky layers' radial
    gradients, the cream logo and the lanterns' blurred glow would first
-   paint mid-scroll. index.html paints one of each inside the splash, at
+   paint mid-scroll. playground/coast/index.html paints one of each inside the splash, at
    0.001 opacity (invisible), from 0.3 s (after the first paint) until the
    splash fades. Its cards cover the glow's paths: a tall card blurs
    analytically, short ones through a mask, on and off the pixel grid and

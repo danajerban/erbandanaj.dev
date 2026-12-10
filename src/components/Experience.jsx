@@ -98,7 +98,7 @@ const SUN_VERTEX = /* glsl */ `
 // its rim. Faint rays shade the halo: angular sine octaves drifting at
 // different speeds on uTime (integer frequencies keep the seam at a = PI
 // continuous), faded out toward the body so they never meet in a spoked
-// hub. The index.html splash repeats all of it, bar the rays, as CSS
+// hub. The playground/coast/index.html splash repeats all of it, bar the rays, as CSS
 // gradients: change the two together. No tone mapping (values are sRGB), no
 // fog.
 // The sun sets along the scroll (TimeOfDay, lazy, drives both uniforms): uSet

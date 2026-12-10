@@ -1,3 +1,4 @@
+import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
@@ -15,6 +16,14 @@ export default defineConfig({
     // warning threshold so the build doesn't flag it on every run.
     chunkSizeWarningLimit: 750,
     rolldownOptions: {
+      // One HTML entry per page. The document pages (main, links, playground
+      // hub) load only src/site/; the 3D scene lives under playground/coast/.
+      input: {
+        main: resolve(import.meta.dirname, 'index.html'),
+        links: resolve(import.meta.dirname, 'links/index.html'),
+        playground: resolve(import.meta.dirname, 'playground/index.html'),
+        coast: resolve(import.meta.dirname, 'playground/coast/index.html'),
+      },
       output: {
         // The explicit react chunk is load-bearing for the React.lazy split
         // in App.jsx: react-dom is shared between the entry and the r3f
