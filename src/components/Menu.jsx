@@ -19,7 +19,8 @@ export const Menu = () => {
   const sectionIndex = useAtomValue(sectionAtom);
   return (
     <div className="menu">
-      <a href="#home" onClick={handleSectionClick}>
+      {/* The logo leaves the scene for the main page */}
+      <a href="/">
         <img
           className="menu__logo"
           src="/logos/logo.svg"

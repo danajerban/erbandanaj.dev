@@ -1,6 +1,6 @@
 // Fails if any `@media (max-width: …)` in src/**/*.css differs from the JS
 // MOBILE_THRESHOLD in src/contexts/MobileContext.jsx. The inline splash media
-// query in index.html is the one accepted duplicate and is not checked.
+// query in playground/coast/index.html is the one accepted duplicate and is not checked.
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
