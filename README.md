@@ -1,13 +1,16 @@
 # [Erban Danaj | Software Engineer](https://www.erbandanaj.dev)
 
-An interactive 3D portfolio — a scroll-driven world built with React and Three.js
-that walks through my work across four scenes: **Home → Skills → Projects →
-Contact**. The 3D environment moves as you scroll, with an animated avatar and a
-glassmorphism UI layered on top of the WebGL canvas.
+My portfolio: a quiet main page with selected work and experience, a links
+page at `/links/`, and a playground of 3D scenes at `/playground/`.
+
+The first scene, **Coast** (`/playground/coast/`), is a scroll-driven world built
+with React and Three.js that walks through four scenes: **Home → Skills →
+Projects → Contact**. The 3D environment moves as you scroll, with an animated
+avatar and a glassmorphism UI layered on top of the WebGL canvas.
 
 ### Live at [erbandanaj.dev](https://www.erbandanaj.dev)
 
-## Highlights
+## Coast highlights
 
 - **Scroll-based 4-section journey** powered by drei's `ScrollControls`.
 - **Animated Ready Player Me avatar** with idle and walking states.

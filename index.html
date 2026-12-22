@@ -4,294 +4,19 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/logos/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <!-- Instant loading splash ("Ember"). Inlined so it paints on the first
-         frame, before the JS bundle or the built stylesheet arrives. The
-         gradients duplicate --scene-background in src/index.css and the 3D
-         sun (both breakpoints) so the fade-out reveals the scene with no
-         color jump — keep in sync. -->
-    <style>
-      @font-face {
-        font-family: "Roboto Slab";
-        font-style: normal;
-        font-weight: 400 700;
-        font-display: swap;
-        src: url("/fonts/roboto-slab-latin.woff2") format("woff2");
-      }
-      #app-loader {
-        position: fixed;
-        inset: 0;
-        z-index: 10;
-        display: grid;
-        place-items: center;
-        padding: 2rem;
-        font-family: "Roboto Slab", Georgia, serif;
-        /* The scene as its first frame shows it: the 3D sun (SUN_FRAGMENT in
-           Experience.jsx, bar its faint rays — the body, glow and halo, then
-           the haze band on the horizon line, their stops sampled from the
-           shader's falloffs) over the resolved --scene-background from
-           src/index.css. Keep all three in sync. Placed like the canvas,
-           which sizes the sun by its short side and is 100dvh tall, or
-           100lvh on an iPhone held upright (src/index.css): --canvas-vh
-           and --canvas-vmin are 1% of its height and of its short side.
-           --sun-reach and --sun-band are SUN_REACH and SUN_BAND times
-           SUN_SCALE, in 100 --canvas-vmin, and 36.97 --canvas-vh is the
-           camera's eye-level horizon. Desktop here; the mobile block below
-           moves and scales the sun. */
-        --canvas-vh: 1dvh;
-        --canvas-vmin: 1dvmin;
-        --sun-x: 85.5%;
-        --sun-y: calc(27.8 * var(--canvas-vh));
-        --sun-reach: calc(68.75 * var(--canvas-vmin));
-        --sun-band: calc(100 * var(--canvas-vmin)) calc(6.25 * var(--canvas-vmin));
-        --sun-warmth: 61.875rem 33.75rem;
-        background:
-          radial-gradient(
-            circle var(--sun-reach) at var(--sun-x) var(--sun-y),
-            rgba(255, 140, 96, 1) 0%,
-            rgba(255, 138, 95, 1) 1.18%,
-            rgba(255, 129, 89, 0.998) 3.13%,
-            rgba(255, 125, 87, 0.988) 3.85%,
-            rgba(255, 123, 86, 0.97) 4.31%,
-            rgba(254, 121, 85, 0.942) 4.69%,
-            rgba(254, 119, 84, 0.9) 5.04%,
-            rgba(253, 117, 83, 0.83) 5.48%,
-            rgba(251, 114, 82, 0.752) 5.96%,
-            rgba(251, 113, 82, 0.713) 6.29%,
-            rgba(250, 111, 81, 0.684) 6.67%,
-            rgba(249, 109, 80, 0.613) 8.2%,
-            rgba(247, 105, 78, 0.518) 10.55%,
-            rgba(245, 102, 77, 0.441) 12.8%,
-            rgba(244, 99, 76, 0.376) 15.16%,
-            rgba(243, 97, 75, 0.318) 17.83%,
-            rgba(242, 96, 74, 0.265) 21.09%,
-            rgba(242, 95, 74, 0.215) 25.26%,
-            rgba(242, 95, 74, 0.159) 31.7%,
-            rgba(242, 95, 74, 0.109) 39.37%,
-            rgba(242, 95, 74, 0.0682) 48.14%,
-            rgba(242, 95, 74, 0.0363) 58.79%,
-            rgba(242, 95, 74, 0.0135) 72.37%,
-            rgba(242, 95, 74, 0.0013) 90.56%,
-            rgba(242, 95, 74, 0) 100%
-          ),
-          radial-gradient(
-            ellipse var(--sun-band) at var(--sun-x) calc(36.97 * var(--canvas-vh)),
-            rgba(252, 161, 132, 0.5) 0%,
-            rgba(252, 161, 132, 0.492) 7.26%,
-            rgba(252, 161, 132, 0.468) 14.77%,
-            rgba(252, 161, 132, 0.425) 22.89%,
-            rgba(252, 161, 132, 0.358) 32.48%,
-            rgba(252, 161, 132, 0.142) 58.49%,
-            rgba(252, 161, 132, 0.0785) 67.86%,
-            rgba(252, 161, 132, 0.0372) 76.13%,
-            rgba(252, 161, 132, 0.0122) 84.28%,
-            rgba(252, 161, 132, 0.001) 93.5%,
-            rgba(252, 161, 132, 0) 100%
-          ),
-          radial-gradient(
-            ellipse var(--sun-warmth) at var(--sun-x) var(--sun-y),
-            rgba(198, 72, 58, 0.26) 0%,
-            rgba(207, 80, 63, 0.2) 22%,
-            rgba(222, 106, 79, 0.12) 45%,
-            rgba(236, 140, 104, 0.05) 72%,
-            rgba(236, 140, 104, 0) 100%
-          ),
-          linear-gradient(180deg, #e4a7a4 0%, #efc5b8 42%, #f0c6b7 72%, #f1cabb 100%)
-          #efc5b8;
-        opacity: 1;
-        transition: opacity 0.45s ease-in-out 0.2s;
-      }
-      #app-loader.app-loader--hidden {
-        opacity: 0;
-        pointer-events: none;
-      }
-      .app-loader__stack {
-        display: grid;
-        /* minmax(0, 1fr): the wordmark can't wrap (&nbsp;), and an implicit
-           column grows to its max-content — wider than the stack — which
-           drags .app-loader__track (width:100%) off-center. Pinning the
-           column to the container keeps any overflow symmetric. */
-        grid-template-columns: minmax(0, 1fr);
-        justify-items: center;
-        gap: 1.6rem;
-        /* 100% of the padded grid area — a viewport unit here can exceed it
-           and overflow resolves as start-alignment on iOS, off-centering the
-           whole stack */
-        width: 100%;
-        max-width: 460px;
-      }
-      .app-loader__title {
-        margin: 0;
-        /* 3.15rem cap: at 3.4rem the tracked wordmark is ~488px — wider than
-           the 460px stack */
-        font-size: clamp(1.9rem, 6vw, 3.15rem);
-        font-weight: 900;
-        line-height: 1;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        text-align: center;
-        color: #1a202c;
-      }
-      .app-loader__subtitle {
-        margin: -0.6rem 0 0;
-        padding-left: 0.42em;
-        font-size: 0.7rem;
-        font-weight: 600;
-        letter-spacing: 0.42em;
-        text-transform: uppercase;
-        color: #555;
-      }
-      .app-loader__track {
-        position: relative;
-        overflow: hidden;
-        width: 100%;
-        height: 5px;
-        border-radius: 999px;
-        background: rgba(26, 32, 44, 0.12);
-      }
-      .app-loader__bar {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        width: 38%;
-        border-radius: 999px;
-        background: linear-gradient(90deg, #c6483a, #de6a4f);
-        /* transform-only sweep: it runs on the compositor, so the bar keeps
-           moving while the main thread parses/executes the JS bundle —
-           animating left/width would freeze exactly when this splash matters */
-        will-change: transform;
-        animation: app-loader-sweep 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-      }
-      @keyframes app-loader-sweep {
-        0% {
-          transform: translateX(-100%);
-        }
-        100% {
-          transform: translateX(264%);
-        }
-      }
-      @keyframes app-loader-pulse {
-        0%,
-        100% {
-          opacity: 1;
-        }
-        50% {
-          opacity: 0.55;
-        }
-      }
-      .app-loader__sr {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
-      }
-      @media (max-width: 990px) {
-        #app-loader {
-          --sun-x: 80%;
-          --sun-y: calc(31 * var(--canvas-vh));
-          --sun-reach: calc(75.625 * var(--canvas-vmin));
-          --sun-band: calc(110 * var(--canvas-vmin)) calc(6.875 * var(--canvas-vmin));
-          --sun-warmth: 45rem 24rem;
-        }
-      }
-      /* The same gate as html, body, #root and .section in src/index.css
-         (an iPhone held upright): change both together. */
-      @supports (height: 100lvh) and (-webkit-touch-callout: none) {
-        @media (max-width: 990px) and (orientation: portrait) and (not (min-width: 600px)) {
-          #app-loader {
-            --canvas-vh: 1lvh;
-            --canvas-vmin: 1lvmin;
-          }
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        /* static partial-width bar with a gentle pulse instead of the sweep
-           (the global reduced-motion kill-switch in src/index.css later
-           freezes even the pulse — acceptable, spec allows fully static) */
-        .app-loader__bar {
-          animation: app-loader-pulse 2.4s ease-in-out infinite;
-        }
-      }
-    </style>
-    <!-- Self-hosted Roboto Slab (see @font-face in the inline <style> above) — no render-blocking third-party request -->
-    <link
-      rel="preload"
-      href="/fonts/roboto-slab-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <!-- Preload the assets that gate the scene reveal — the Home section only:
-         the avatar and its two animations, the Home props, the Home title font
-         and the laptop screen (the splash hides on the first frame after they
-         all resolve and pre-warm). They download in parallel with the JS bundle
-         instead of after it: they are otherwise requested by module-level
-         useGLTF.preload() *inside* the bundle, so they can't start until
-         three.js + r3f finish downloading and executing. three fetches via
-         fetch() (cors mode, same-origin creds), so as="fetch" crossorigin
-         matches the real request and avoids a double-download. The other
-         sections load in the background after the first frame — no preloads. -->
-    <link rel="preload" href="/src/assets/models/68275e863c5ab94b9eacc586.glb" as="fetch" crossorigin />
-    <link rel="preload" href="/src/assets/animations/Happy-Idle.glb" as="fetch" crossorigin />
-    <link rel="preload" href="/src/assets/animations/Walking.glb" as="fetch" crossorigin />
-    <link rel="preload" href="/src/assets/models/MacBook%20Pro.glb" as="fetch" crossorigin />
-    <link rel="preload" href="/fonts/Inter_Bold.json" as="fetch" crossorigin />
-    <!-- TextureLoader goes through an <img> with crossOrigin="anonymous" -->
-    <link rel="preload" href="/textures/screen.webp" as="image" crossorigin />
-    <!-- Environment HDR: warm the HTTP cache early so the eval-time RGBELoader
-         preload (see Experience.jsx) resolves instantly. crossorigin is required
-         to match three FileLoader's same-origin cors fetch (no double download). -->
-    <link rel="preload" href="/hdri/venice_sunset_256.hdr" as="fetch" crossorigin />
     <title>Erban Danaj | Software Engineer</title>
-    <meta name="title" content="Erban Danaj | Software Engineer" />
-    <meta
-      name="description"
-      content="Full-Stack Developer with 4+ years building web and mobile platforms. Frontend and 3D enthusiast with a deep focus on backend architecture."
-    />
-    <meta
-      name="keywords"
-      content="Erban Danaj, Software Engineer, Full Stack Developer, JavaScript, TypeScript, Node.js, React, Next.js, Three.js"
-    />
+    <meta name="description" content="Software engineer with 5+ years building and shipping complete products. Backend-first, with a recent focus on agentic and generative AI." />
     <meta name="author" content="Erban Danaj" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.erbandanaj.dev" />
+    <link rel="canonical" href="https://www.erbandanaj.dev/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.erbandanaj.dev/" />
     <meta property="og:title" content="Erban Danaj | Software Engineer" />
-    <meta
-      property="og:description"
-      content="Driven Full-Stack Developer with 4+ years of hands-on experience building innovative web and mobile platforms. Frontend and 3D enthusiast with a deep focus on backend architecture."
-    />
-    <meta
-      property="og:image"
-      content="https://www.erbandanaj.dev/og-image.png"
-    />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:type" content="image/png" />
-    <meta
-      property="og:image:alt"
-      content="Erban Danaj | Software Engineer — interactive 3D portfolio home scene with an animated avatar, a floating laptop, and a palm tree."
-    />
-    <meta property="og:site_name" content="Erban Danaj Portfolio" />
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://www.erbandanaj.dev/" />
-    <meta property="twitter:title" content="Erban Danaj | Software Engineer" />
-    <meta
-      property="twitter:description"
-      content="Driven Full-Stack Developer with 4+ years of hands-on experience building innovative web and mobile platforms. Frontend and 3D enthusiast with a deep focus on backend architecture."
-    />
-    <meta
-      property="twitter:image"
-      content="https://www.erbandanaj.dev/og-image.png"
-    />
-    <meta name="theme-color" content="#e4a39d" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta property="og:description" content="Software engineer with 5+ years building and shipping complete products. Backend-first, with a recent focus on agentic and generative AI." />
+    <meta property="og:image" content="https://www.erbandanaj.dev/og-image.png" />
+    <meta property="og:site_name" content="Erban Danaj" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -299,33 +24,205 @@
         "name": "Erban Danaj",
         "jobTitle": "Software Engineer",
         "url": "https://www.erbandanaj.dev",
-        "image": "https://www.erbandanaj.dev/og-image.png",
         "sameAs": [
           "https://www.linkedin.com/in/erban-danaj/",
           "https://github.com/danajerban"
         ],
-        "description": "Driven Full-Stack Developer with 4+ years of hands-on experience building innovative web and mobile platforms. Frontend and 3D enthusiast with a deep focus on backend architecture."
+        "description": "Software engineer with 5+ years building and shipping complete products. Backend-first, with a recent focus on agentic and generative AI."
       }
     </script>
   </head>
   <body>
-    <!-- Hidden by src/lib/initialLoader.js on the first rendered WebGL frame -->
-    <div id="app-loader" role="status" aria-live="polite">
-      <!-- The evening's first paints, while the splash covers them (.paint-warm in src/index.css) -->
-      <div class="paint-warm" aria-hidden="true">
-        <i class="sky__afterglow"></i><i class="sky__bluehour"></i><i class="sky__night"></i><b></b><b></b><b></b><b></b>
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='2'%3E%3Crect width='2' height='2'/%3E%3C/svg%3E" alt="" />
+    <nav class="pill-nav" aria-label="Site">
+      <div class="pill-nav__inner">
+        <a class="pill-nav__link" href="/" aria-current="page">Home</a>
+        <a class="pill-nav__link" href="/playground/">Playground</a>
+        <a class="pill-nav__link" href="/links/">Links</a>
       </div>
-      <div class="app-loader__stack">
-        <p class="app-loader__title">Erban&nbsp;Danaj</p>
-        <p class="app-loader__subtitle">Software&nbsp;Engineer</p>
-        <div class="app-loader__track" aria-hidden="true">
-          <div class="app-loader__bar"></div>
+    </nav>
+    <main class="page">
+      <section class="intro">
+        <header>
+          <h1 class="intro__name">Erban Danaj</h1>
+          <p class="intro__role">Software Engineer</p>
+        </header>
+        <div class="lede">
+          <p>
+            I have 5+ years of experience building and shipping
+            <span class="lede__mark lede__mark--blue">complete products</span> across biopharma,
+            education and hospitality. I work
+            <span class="lede__mark lede__mark--green">backend-first</span> and own things end to
+            end, from the data model and API to the deployed interface.
+          </p>
+          <p>
+            My recent focus is <span class="lede__mark lede__mark--amber">agentic and generative AI</span>:
+            agents and retrieval systems that turn
+            <span class="lede__mark lede__mark--pink">hours of manual work into minutes</span>. I'm
+            currently building them at <a href="https://bioloupe.com/" rel="noopener">Bioloupe</a>.
+          </p>
+          <p>
+            Reach out to me at <a href="mailto:danajerban@gmail.com">danajerban@gmail.com</a> or on
+            <a href="https://www.linkedin.com/in/erban-danaj/" rel="me noopener">LinkedIn</a>.
+          </p>
         </div>
-        <span class="app-loader__sr">Loading 3D scene&hellip;</span>
-      </div>
-    </div>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+      </section>
+
+      <section class="section" id="work">
+        <div class="section__head">
+          <h2 class="section__title">Selected work</h2>
+        </div>
+        <div class="cards">
+          <a class="card" href="https://bioloupe.com/" rel="noopener">
+            <div class="card__tile">
+              <img class="card__shot" src="/projects/project11.webp" alt="Screenshot of Bioloupe" width="1000" height="485" loading="lazy" decoding="async" />
+            </div>
+            <h3 class="card__name">Bioloupe</h3>
+            <p class="card__desc">AI-powered biopharma intelligence platform</p>
+          </a>
+          <a class="card" href="https://thecoachingmasters.com/" rel="noopener">
+            <div class="card__tile">
+              <img class="card__shot" src="/projects/project12.webp" alt="Screenshot of The Coaching Masters" width="1000" height="494" loading="lazy" decoding="async" />
+            </div>
+            <h3 class="card__name">The Coaching Masters</h3>
+            <p class="card__desc">Video learning, community and AI coaching platform</p>
+          </a>
+          <a class="card" href="https://student-card-web.danajerban.workers.dev/" rel="noopener">
+            <div class="card__tile">
+              <img class="card__shot" src="/projects/project14.webp" alt="Screenshot of Student Card Albania" width="1000" height="573" loading="lazy" decoding="async" />
+            </div>
+            <h3 class="card__name">Student Card Albania</h3>
+            <p class="card__desc">ISIC student cards for students in Albania · live demo</p>
+          </a>
+          <a class="card" href="https://www.vilaemes.com" rel="noopener">
+            <div class="card__tile">
+              <img class="card__shot" src="/projects/project13.webp" alt="Screenshot of Vila Emes" width="1000" height="509" loading="lazy" decoding="async" />
+            </div>
+            <h3 class="card__name">Vila Emes</h3>
+            <p class="card__desc">Website for a family-run seaside hotel in Durrës</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" id="playground">
+        <div class="section__head">
+          <h2 class="section__title">Playground</h2>
+        </div>
+          <a class="card card--wide" href="/playground/">
+            <div class="card__tile">
+              <img class="card__shot" src="/og-image.png" alt="A sunset coast in 3D with an animated avatar, a floating laptop and a palm tree" width="1200" height="630" loading="lazy" decoding="async" />
+            </div>
+            <h3 class="card__name">Open the playground</h3>
+            <p class="card__desc">3D scenes I build for fun, starting with a sunset coast</p>
+          </a>
+      </section>
+
+      <section class="section" id="experience">
+        <div class="section__head">
+          <h2 class="section__title">Experience</h2>
+          <span class="tag">5+ years</span>
+        </div>
+        <ol class="roles">
+          <li>
+            <details class="role" open>
+              <summary class="role__row">
+                <span class="role__logo" aria-hidden="true"><img src="/icons/bioloupe.png" alt="" width="44" height="44" loading="lazy" decoding="async" /></span>
+                <span class="role__text">
+                  <span class="role__years role__years--narrow">2025 - Present</span>
+                  <span class="role__company">Bioloupe</span>
+                  <span class="role__title">Software Engineer</span>
+                </span>
+                <span class="role__years role__years--wide">2025 - Present</span>
+                <svg class="role__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+              </summary>
+              <div class="role__body">
+                <p class="role__about">Warsaw, Poland · AI-powered biopharma intelligence platform for pharma and biotech companies</p>
+                <ul class="role__bullets">
+                <li>Built an agentic research workspace, a custom AI agent harness for multi-step biopharma analysis, cutting a management report from <strong>2 days to 1 hour</strong></li>
+                <li>Cut the data team's manual research time by <strong>95%</strong> with an extraction pipeline that finds 8–10 data points per run, each cited to its source and double-checked by a second pass</li>
+                <li>Rebuilt management's Excel forecasting model as a standalone app that pre-fills its own data and can be driven by the agent, so the team compares drug-revenue scenarios side by side instead of rebuilding spreadsheets</li>
+                <li>Built the daily scraping pipelines behind a centralized data lake of <strong>PubMed, ClinicalTrials.gov</strong> and other open biomedical sources, the foundation for the agent, MCP servers, forecasting and client products</li>
+                <li>Extended the agent to turn one research question into a finished deliverable: an interactive dashboard, slide deck, report or Excel file, ready to send to a client</li>
+                </ul>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="role">
+              <summary class="role__row">
+                <span class="role__logo" aria-hidden="true"><img src="/icons/studentcard.png" alt="" width="44" height="44" loading="lazy" decoding="async" /></span>
+                <span class="role__text">
+                  <span class="role__years role__years--narrow">2025 - 2026</span>
+                  <span class="role__company">Student Card Albania</span>
+                  <span class="role__title">Software Engineer</span>
+                </span>
+                <span class="role__years role__years--wide">2025 - 2026</span>
+                <svg class="role__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+              </summary>
+              <div class="role__body">
+                <p class="role__about">Albania, Remote · ISIC student cards for students in Albania · <a href="https://student-card-web.danajerban.workers.dev/" rel="noopener">Live demo</a></p>
+                <ul class="role__bullets">
+                <li>Built Albania's first ISIC student-card platform end to end, for a market of <strong>100,000+ students</strong></li>
+                <li>Built the full ordering flow in English and Albanian, from application to an internationally recognized student ID delivered to the door</li>
+                <li>Let students apply with just a phone selfie, which the platform turns into a card-ready ID photo</li>
+                <li>Built the staff dashboard to review documents, then issue, ship and track every card, with students emailed automatically at each step</li>
+                </ul>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="role">
+              <summary class="role__row">
+                <span class="role__logo" aria-hidden="true"><img src="/icons/coachingmasters.png" alt="" width="44" height="44" loading="lazy" decoding="async" /></span>
+                <span class="role__text">
+                  <span class="role__years role__years--narrow">2024 - 2025</span>
+                  <span class="role__company">The Coaching Masters</span>
+                  <span class="role__title">Software Engineer</span>
+                </span>
+                <span class="role__years role__years--wide">2024 - 2025</span>
+                <svg class="role__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+              </summary>
+              <div class="role__body">
+                <p class="role__about">Warsaw, Poland · Video learning, community, marketplace and AI coaching platform for a global audience</p>
+                <ul class="role__bullets">
+                <li>Built an <strong>end-to-end RAG chatbot</strong> from scratch on a custom knowledge base, available to the platform's <strong>16K+ monthly users</strong></li>
+                <li>Took routine questions off the customer-service team: the chatbot answers members on courses, onboarding, schedules and FAQs, and sends only unresolved issues to support</li>
+                </ul>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="role">
+              <summary class="role__row">
+                <span class="role__logo" aria-hidden="true">F</span>
+                <span class="role__text">
+                  <span class="role__years role__years--narrow">2021 - 2023</span>
+                  <span class="role__company">Freelance</span>
+                  <span class="role__title">Software Engineer</span>
+                </span>
+                <span class="role__years role__years--wide">2021 - 2023</span>
+                <svg class="role__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+              </summary>
+              <div class="role__body">
+                <p class="role__about">Remote · Websites and web products built end to end for startups, local businesses and own ventures</p>
+                <ul class="role__bullets">
+                <li><a href="https://sparrow-ai-app.vercel.app" rel="noopener"><strong>Sparrow AI</strong></a>: website for an AI startup that presents its services and turns visitors into client enquiries, built with Next.js</li>
+                <li><a href="https://www.vilaemes.com" rel="noopener"><strong>Vila Emes</strong></a>: website for a family-run seaside hotel in Durrës that brings guests straight to booking, built with Astro for fast page loads</li>
+                </ul>
+              </div>
+            </details>
+          </li>
+        </ol>
+      </section>
+
+      <footer class="footer">
+        <div class="footer__links">
+          <a href="https://github.com/danajerban" rel="me noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/erban-danaj/" rel="me noopener">LinkedIn</a>
+          <a href="mailto:danajerban@gmail.com">Email</a>
+        </div>
+        <p>Warsaw, local time <span class="footer__time" data-warsaw-time></span></p>
+      </footer>
+    </main>
+    <script type="module" src="/src/site/site.js"></script>
   </body>
 </html>

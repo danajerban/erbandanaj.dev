@@ -1,4 +1,4 @@
-// Controls the pre-React #app-loader splash in index.html. The splash exists
+// Controls the pre-React #app-loader splash in playground/coast/index.html. The splash exists
 // before React mounts, so this bridge is imperative DOM, not React state.
 
 const MIN_DISPLAY_MS = 500;
