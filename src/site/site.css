@@ -3,20 +3,34 @@
    document scroll. Mobile first: wider layouts use min-width queries. */
 @import "@fontsource-variable/inter/wght.css";
 
+/* Warm paper and coral. --coral is for large shapes only; --accent is its
+   readable version for text and thin lines. public/theme.js sets data-theme and
+   repeats the two --page colours for the browser bar. */
 :root {
-  --ink: #111111;
-  --strong: #1c1c1e;
-  --body: #3a3a3c;
-  --secondary: #6e6e73;
-  --tertiary: #8e8e93;
-  --fill: #f4f4f5;
-  --fill-strong: #ececee;
-  --line: #e5e5ea;
-  --page: #ffffff;
-  --tag-amber: #fdf0d5;
-  --tag-amber-text: #9a6700;
-  --link: #2f6fed;
+  --ink: #2e2e2e;
+  --body: #45433d;
+  --secondary: #5f5d55;
+  --page: #f2f0e3;
+  --fill: #eae8da;
+  --fill-strong: #e1dfcf;
+  --line: #d6d3c1;
+  --pill: rgba(225, 223, 207, 0.85);
+  --accent: #b5391f;
+  --coral: #f76f53;
   color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --ink: #d1cfc0;
+  --body: #bdbbad;
+  --secondary: #a3a196;
+  --page: #1f1f1f;
+  --fill: #272726;
+  --fill-strong: #32312f;
+  --line: #3d3c39;
+  --pill: rgba(50, 49, 47, 0.85);
+  --accent: #f76f53;
+  color-scheme: dark;
 }
 
 *,
@@ -69,7 +83,7 @@ img {
 }
 
 :focus-visible {
-  outline: 2px solid var(--link);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -87,12 +101,19 @@ img {
   pointer-events: none;
 }
 
+/* Only the theme button, clear of a centred page */
+.pill-nav--corner {
+  position: absolute;
+  justify-content: flex-end;
+  padding-right: 16px;
+}
+
 .pill-nav__inner {
   display: flex;
   gap: 4px;
   padding: 5px;
   border-radius: 999px;
-  background: rgba(240, 240, 242, 0.82);
+  background: var(--pill);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   pointer-events: auto;
@@ -104,7 +125,7 @@ img {
   height: 40px;
   padding: 0 16px;
   border-radius: 999px;
-  color: var(--tertiary);
+  color: var(--secondary);
   font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -122,6 +143,33 @@ img {
   background: var(--page);
   color: var(--ink);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--secondary);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--ink);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+:root:not([data-theme="dark"]) .theme-toggle__sun,
+:root[data-theme="dark"] .theme-toggle__moon {
+  display: none;
 }
 
 /* ---------- page column ---------- */
@@ -157,8 +205,8 @@ img {
   height: 26px;
   padding: 0 10px;
   border-radius: 999px;
-  background: var(--tag-amber);
-  color: var(--tag-amber-text);
+  background: var(--fill-strong);
+  color: var(--accent);
   font-size: 12px;
   font-weight: 600;
   line-height: 16px;
@@ -213,74 +261,118 @@ img {
 }
 
 .lede__mark {
+  color: var(--accent);
   font-weight: 500;
 }
 
-.lede__mark--blue {
-  color: #2f6fed;
+/* ---------- selected work ---------- */
+
+.text-button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  cursor: pointer;
 }
 
-.lede__mark--green {
-  color: #2e8b57;
+.text-button:hover {
+  color: var(--accent);
 }
 
-.lede__mark--amber {
-  color: #c27803;
+.projects {
+  display: grid;
+  gap: 72px;
 }
 
-.lede__mark--pink {
-  color: #d6336c;
+.project__figure {
+  margin: 0;
 }
 
-/* ---------- work cards ---------- */
+.project__figure canvas {
+  display: block;
+  width: 100%;
+  height: 300px;
+  border-radius: 28px;
+  background: var(--fill);
+  cursor: pointer;
+}
 
-/* Breaks out of the column to the viewport's right edge, as a swipeable row */
-.cards {
+.project__figure figcaption {
   display: flex;
-  gap: 16px;
-  margin: 0 -16px;
-  padding: 0 16px 8px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  min-height: 36px;
+  padding: 8px 6px 0;
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 500;
 }
 
-.cards::-webkit-scrollbar {
-  display: none;
+.project__text {
+  padding: 10px 6px 0;
+  color: var(--body);
+  font-size: 15px;
+  line-height: 24px;
+  text-wrap: pretty;
 }
+
+.project__name {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.01em;
+}
+
+.project__where {
+  margin: 2px 0 8px;
+  color: var(--secondary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.project__text a {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+.project__text strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- scene cards: the playground teaser and the hub's rooms ---------- */
 
 .card {
-  flex: 0 0 min(84vw, 540px);
-  scroll-snap-align: center;
+  display: block;
   text-decoration: none;
 }
 
 .card__tile {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 540 / 440;
-  padding: 7%;
+  overflow: hidden;
   border-radius: 28px;
   background: var(--fill);
-  transition: background-color 0.2s ease;
-}
-
-.card:hover .card__tile {
-  background: var(--fill-strong);
 }
 
 .card__shot {
   width: 100%;
   height: auto;
-  border-radius: 12px;
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.06),
-    0 12px 32px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .card:hover .card__shot {
-  transform: translateY(-4px);
+  transform: scale(1.02);
 }
 
 .card__name {
@@ -299,26 +391,6 @@ img {
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-}
-
-/* A single wide card, used for the playground teaser and the hub's rooms */
-.card--wide {
-  display: block;
-}
-
-.card--wide .card__tile {
-  aspect-ratio: auto;
-  padding: 0;
-  overflow: hidden;
-}
-
-.card--wide .card__shot {
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.card--wide:hover .card__shot {
-  transform: scale(1.02);
 }
 
 .rooms {
@@ -377,7 +449,7 @@ img {
 }
 
 .role__company {
-  color: var(--strong);
+  color: var(--ink);
   font-size: 15px;
   font-weight: 500;
   line-height: 20px;
@@ -391,7 +463,7 @@ img {
 }
 
 .role__years {
-  color: var(--tertiary);
+  color: var(--secondary);
   font-size: 12px;
   font-weight: 500;
   line-height: 14px;
@@ -406,7 +478,7 @@ img {
   flex: none;
   width: 16px;
   height: 16px;
-  color: var(--tertiary);
+  color: var(--secondary);
   transition: transform 0.2s ease;
 }
 
@@ -446,7 +518,7 @@ img {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: var(--tertiary);
+  background: var(--secondary);
 }
 
 .role__bullets strong {
@@ -497,17 +569,6 @@ img {
 
 /* ---------- /links/ ---------- */
 
-.links-page {
-  --ink: #f5f5f7;
-  --secondary: #98989d;
-  --tertiary: #6e6e73;
-  --line: #2a2a2c;
-  --page: #141414;
-  --fill: #1e1e20;
-  --fill-strong: #262628;
-  color-scheme: dark;
-}
-
 .links {
   display: flex;
   flex-direction: column;
@@ -524,6 +585,12 @@ img {
   height: 72px;
   border-radius: 50%;
   background: var(--fill-strong);
+}
+
+/* The logo is black line art */
+:root[data-theme="dark"] .links__logo {
+  filter: invert(1);
+  background: #cdcecf;
 }
 
 .links__name {
@@ -595,12 +662,12 @@ img {
   flex: none;
   width: 16px;
   height: 16px;
-  color: var(--tertiary);
+  color: var(--secondary);
 }
 
 .links__foot {
   margin-top: 40px;
-  color: var(--tertiary);
+  color: var(--secondary);
   font-size: 12px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -626,11 +693,12 @@ img {
     line-height: 28px;
   }
 
-  /* The row starts at the column's left edge and runs off the right of the
-     viewport */
-  .cards {
-    margin: 0 calc((672px - 100vw) / 2 - 16px) 0 0;
-    padding: 0 16px 8px 0;
+  .projects {
+    gap: 112px;
+  }
+
+  .project__figure canvas {
+    height: 380px;
   }
 
   .role__logo {
@@ -665,6 +733,21 @@ img {
   .links__tagline {
     font-size: 34px;
     line-height: 40px;
+  }
+}
+
+/* The drawings reach past the text column where there is room */
+@media (min-width: 1024px) {
+  .project__figure {
+    margin: 0 -128px;
+  }
+
+  .project__figure canvas {
+    height: 440px;
+  }
+
+  .project__figure figcaption {
+    padding: 8px 134px 0;
   }
 }
 

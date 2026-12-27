@@ -1,5 +1,10 @@
 import "./site.css";
 
+// Only the main page has drawings.
+if (document.querySelector("[data-figure]")) {
+  import("./figures").then(({ startFigures }) => startFigures());
+}
+
 // Warsaw's wall-clock time in the footer, refreshed on the minute.
 const clock = document.querySelector("[data-warsaw-time]");
 if (clock) {

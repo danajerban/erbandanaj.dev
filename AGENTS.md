@@ -11,6 +11,8 @@
 ## Architecture
 
 - Four pages, one HTML entry each (`build.rolldownOptions.input` in `vite.config.js`): the main page `index.html`, `links/index.html`, the playground hub `playground/index.html`, and the 3D scene `playground/coast/index.html`. The first three are static HTML styled by `src/site/` (`site.css`, `site.js`) and must never import React, three or `src/index.css`.
+- The main page's project drawings are plain canvas code in `src/site/figures/`: one file per drawing, matched by `data-figure`, run by `index.js`. They show made-up sample data only, never employer data or screenshots. Each must end in a finished picture when paused (reduced motion).
+- Light and dark: `public/theme.js` sets `data-theme` before first paint (an external file because the CSP blocks inline scripts); the colours are the custom properties at the top of `site.css`.
 - Experience text on the main page is copied from the CV; change the CV first, then the page.
 - Everything below describes the 3D scene unless it says otherwise.
 - `ScrollControls` (drei) manages navigation across 4 sections: **Home → Skills → Projects → Contact**. The 3D scene moves along the **x-axis on mobile**, **z-axis on desktop**. HTML overlay (`<Scroll html>`) renders the 2D interface on top.
