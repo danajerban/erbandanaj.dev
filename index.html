@@ -5,18 +5,19 @@
     <link rel="icon" type="image/svg+xml" href="/logos/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Erban Danaj | Software Engineer</title>
-    <meta name="description" content="Software engineer with 5+ years building and shipping complete products. Backend-first, with a recent focus on agentic and generative AI." />
+    <meta name="description" content="Software engineer with 5+ years building and shipping complete products. Backend-first, with a recent focus on generative AI." />
     <meta name="author" content="Erban Danaj" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://www.erbandanaj.dev/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.erbandanaj.dev/" />
     <meta property="og:title" content="Erban Danaj | Software Engineer" />
-    <meta property="og:description" content="Software engineer with 5+ years building and shipping complete products. Backend-first, with a recent focus on agentic and generative AI." />
+    <meta property="og:description" content="Software engineer with 5+ years building and shipping complete products. Backend-first, with a recent focus on generative AI." />
     <meta property="og:image" content="https://www.erbandanaj.dev/og-image.png" />
     <meta property="og:site_name" content="Erban Danaj" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f2f0e3" />
+    <script src="/theme.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -28,7 +29,7 @@
           "https://www.linkedin.com/in/erban-danaj/",
           "https://github.com/danajerban"
         ],
-        "description": "Software engineer with 5+ years building and shipping complete products. Backend-first, with a recent focus on agentic and generative AI."
+        "description": "Software engineer with 5+ years building and shipping complete products. Backend-first, with a recent focus on generative AI."
       }
     </script>
   </head>
@@ -38,6 +39,10 @@
         <a class="pill-nav__link" href="/" aria-current="page">Home</a>
         <a class="pill-nav__link" href="/playground/">Playground</a>
         <a class="pill-nav__link" href="/links/">Links</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark">
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 3v1M12 20v1M3 12h1M20 12h1M5.6 5.6l.7.7M17.7 17.7l.7.7M5.6 18.4l.7-.7M17.7 6.3l.7-.7" /></svg>
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></svg>
+        </button>
       </div>
     </nav>
     <main class="page">
@@ -49,15 +54,15 @@
         <div class="lede">
           <p>
             I have 5+ years of experience building and shipping
-            <span class="lede__mark lede__mark--blue">complete products</span> across biopharma,
+            <span class="lede__mark">complete products</span> across biopharma,
             education and hospitality. I work
-            <span class="lede__mark lede__mark--green">backend-first</span> and own things end to
-            end, from the data model and API to the deployed interface.
+            <span class="lede__mark">backend-first</span> and own the work from
+            data model and API to production.
           </p>
           <p>
-            My recent focus is <span class="lede__mark lede__mark--amber">agentic and generative AI</span>:
-            agents and retrieval systems that turn
-            <span class="lede__mark lede__mark--pink">hours of manual work into minutes</span>. I'm
+            My recent focus is <span class="lede__mark">generative AI</span>: agents, retrieval
+            systems and data pipelines that turn
+            <span class="lede__mark">hours of manual work into minutes</span>. I'm
             currently building them at <a href="https://bioloupe.com/" rel="noopener">Bioloupe</a>.
           </p>
           <p>
@@ -70,36 +75,75 @@
       <section class="section" id="work">
         <div class="section__head">
           <h2 class="section__title">Selected work</h2>
+          <button class="text-button" type="button" data-figures-pause hidden>Pause drawings</button>
         </div>
-        <div class="cards">
-          <a class="card" href="https://bioloupe.com/" rel="noopener">
-            <div class="card__tile">
-              <img class="card__shot" src="/projects/project11.webp" alt="Screenshot of Bioloupe" width="1000" height="485" loading="lazy" decoding="async" />
+        <div class="projects">
+          <article class="project">
+            <figure class="project__figure" data-figure="agent">
+              <canvas role="img" aria-label="An agent reads four sources one by one, then drafts a document."></canvas>
+              <figcaption>Press for another format <button class="text-button" type="button"></button></figcaption>
+            </figure>
+            <div class="project__text">
+              <h3 class="project__name">Agent workspace</h3>
+              <p class="project__where">Bioloupe, since 2025</p>
+              <p>One question goes in. An agent reads the sources, then drafts a client-ready report, slide deck, dashboard or Excel file. A management report went from <strong>2 days to 1 hour</strong>.</p>
             </div>
-            <h3 class="card__name">Bioloupe</h3>
-            <p class="card__desc">AI-powered biopharma intelligence platform</p>
-          </a>
-          <a class="card" href="https://thecoachingmasters.com/" rel="noopener">
-            <div class="card__tile">
-              <img class="card__shot" src="/projects/project12.webp" alt="Screenshot of The Coaching Masters" width="1000" height="494" loading="lazy" decoding="async" />
+          </article>
+          <article class="project">
+            <figure class="project__figure" data-figure="forecast">
+              <canvas role="img" aria-label="Dozens of simulated revenue curves spread around a highlighted median."></canvas>
+              <figcaption>Press for another scenario <button class="text-button" type="button"></button></figcaption>
+            </figure>
+            <div class="project__text">
+              <h3 class="project__name">Drug revenue forecasting</h3>
+              <p class="project__where">Bioloupe, since 2025</p>
+              <p>Management's Excel model, rebuilt as an app the agent can run. The team compares scenarios side by side instead of rebuilding spreadsheets.</p>
             </div>
-            <h3 class="card__name">The Coaching Masters</h3>
-            <p class="card__desc">Video learning, community and AI coaching platform</p>
-          </a>
-          <a class="card" href="https://student-card-web.danajerban.workers.dev/" rel="noopener">
-            <div class="card__tile">
-              <img class="card__shot" src="/projects/project14.webp" alt="Screenshot of Student Card Albania" width="1000" height="573" loading="lazy" decoding="async" />
+          </article>
+          <article class="project">
+            <figure class="project__figure" data-figure="evidence">
+              <canvas role="img" aria-label="A scan links passages in a paper to a list of values, then ticks each one."></canvas>
+              <figcaption>Press for the next paper <button class="text-button" type="button"></button></figcaption>
+            </figure>
+            <div class="project__text">
+              <h3 class="project__name">Research pipeline</h3>
+              <p class="project__where">Bioloupe, since 2025</p>
+              <p>Finds 8–10 data points per run, cites each one to its source and double-checks it in a second pass. It cut the data team's manual research time by <strong>95%</strong>.</p>
             </div>
-            <h3 class="card__name">Student Card Albania</h3>
-            <p class="card__desc">ISIC student cards for students in Albania · live demo</p>
-          </a>
-          <a class="card" href="https://www.vilaemes.com" rel="noopener">
-            <div class="card__tile">
-              <img class="card__shot" src="/projects/project13.webp" alt="Screenshot of Vila Emes" width="1000" height="509" loading="lazy" decoding="async" />
+          </article>
+          <article class="project">
+            <figure class="project__figure" data-figure="chatbot">
+              <canvas role="img" aria-label="A question lands in a cloud of passages and connects to the closest ones."></canvas>
+              <figcaption>Press anywhere to ask there <button class="text-button" type="button"></button></figcaption>
+            </figure>
+            <div class="project__text">
+              <h3 class="project__name">Support chatbot</h3>
+              <p class="project__where"><a href="https://thecoachingmasters.com/" rel="noopener">The Coaching Masters</a>, 2024 - 2025</p>
+              <p>A RAG chatbot built from scratch on a custom knowledge base, available to the platform's <strong>16K+ monthly users</strong>. Support only gets what it can't resolve.</p>
             </div>
-            <h3 class="card__name">Vila Emes</h3>
-            <p class="card__desc">Website for a family-run seaside hotel in Durrës</p>
-          </a>
+          </article>
+          <article class="project">
+            <figure class="project__figure" data-figure="card">
+              <canvas role="img" aria-label="A sample student card tilts in space while a scan engraves its photo."></canvas>
+              <figcaption>Press to turn the card <button class="text-button" type="button"></button></figcaption>
+            </figure>
+            <div class="project__text">
+              <h3 class="project__name">Student Card Albania</h3>
+              <p class="project__where">2025 - 2026, <a href="https://student-card-web.danajerban.workers.dev/" rel="noopener">live demo</a></p>
+              <p>Albania's first ISIC student-card platform, built end to end. Students apply with a phone selfie, which becomes a card-ready ID photo.</p>
+            </div>
+          </article>
+          <article class="project">
+            <figure class="project__figure" data-figure="seaside">
+              <canvas role="img" aria-label="A small hotel by the sea, with the sun over the waves."></canvas>
+              <figcaption>Press for day or night <button class="text-button" type="button"></button></figcaption>
+            </figure>
+            <div class="project__text">
+              <h3 class="project__name">Vila Emes</h3>
+              <p class="project__where"><a href="https://www.vilaemes.com" rel="noopener">vilaemes.com</a></p>
+              <p>The website of a family-run seaside hotel in Durrës. It loads fast and brings guests straight to booking.</p>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -107,7 +151,7 @@
         <div class="section__head">
           <h2 class="section__title">Playground</h2>
         </div>
-          <a class="card card--wide" href="/playground/">
+          <a class="card" href="/playground/">
             <div class="card__tile">
               <img class="card__shot" src="/og-image.png" alt="A sunset coast in 3D with an animated avatar, a floating laptop and a palm tree" width="1200" height="630" loading="lazy" decoding="async" />
             </div>
@@ -137,11 +181,11 @@
               <div class="role__body">
                 <p class="role__about">Warsaw, Poland · AI-powered biopharma intelligence platform for pharma and biotech companies</p>
                 <ul class="role__bullets">
-                <li>Built an agentic research workspace, a custom AI agent harness for multi-step biopharma analysis, cutting a management report from <strong>2 days to 1 hour</strong></li>
-                <li>Cut the data team's manual research time by <strong>95%</strong> with an extraction pipeline that finds 8–10 data points per run, each cited to its source and double-checked by a second pass</li>
-                <li>Rebuilt management's Excel forecasting model as a standalone app that pre-fills its own data and can be driven by the agent, so the team compares drug-revenue scenarios side by side instead of rebuilding spreadsheets</li>
-                <li>Built the daily scraping pipelines behind a centralized data lake of <strong>PubMed, ClinicalTrials.gov</strong> and other open biomedical sources, the foundation for the agent, MCP servers, forecasting and client products</li>
-                <li>Extended the agent to turn one research question into a finished deliverable: an interactive dashboard, slide deck, report or Excel file, ready to send to a client</li>
+                <li>Built an agentic research workspace on a custom AI agent harness that turns one question into a client-ready report, slide deck, dashboard or Excel file, cutting a management report from <strong>2 days to 1 hour</strong></li>
+                <li>Cut the data team's manual research time by <strong>95%</strong> with a Python pipeline that finds 8–10 data points per run, each cited to its source and double-checked by a second pass</li>
+                <li>Built a production MCP server that brings the company's data and workflows into AI assistants such as Claude</li>
+                <li>Rebuilt management's Excel forecasting model as an app the agent can run, so the team compares drug-revenue scenarios side by side instead of rebuilding spreadsheets</li>
+                <li>Built the daily pipelines behind a central data lake of <strong>PubMed, ClinicalTrials.gov</strong> and other open biomedical sources, which feeds the agent, forecasting and client products</li>
                 </ul>
               </div>
             </details>
@@ -185,7 +229,8 @@
                 <p class="role__about">Warsaw, Poland · Video learning, community, marketplace and AI coaching platform for a global audience</p>
                 <ul class="role__bullets">
                 <li>Built an <strong>end-to-end RAG chatbot</strong> from scratch on a custom knowledge base, available to the platform's <strong>16K+ monthly users</strong></li>
-                <li>Took routine questions off the customer-service team: the chatbot answers members on courses, onboarding, schedules and FAQs, and sends only unresolved issues to support</li>
+                <li>Took routine questions off customer support: the chatbot answers on courses, onboarding, schedules and FAQs, and passes on only unresolved issues</li>
+                <li>Built an AI teacher for children that speaks its answers through a lip-synced 3D character, using Azure AI Speech</li>
                 </ul>
               </div>
             </details>

@@ -1,7 +1,8 @@
 # [Erban Danaj | Software Engineer](https://www.erbandanaj.dev)
 
-My portfolio: a quiet main page with selected work and experience, a links
-page at `/links/`, and a playground of 3D scenes at `/playground/`.
+My portfolio: a quiet main page with selected work, shown as interactive line
+drawings, and experience, a links page at `/links/`, and a playground of 3D scenes
+at `/playground/`.
 
 The first scene, **Coast** (`/playground/coast/`), is a scroll-driven world built
 with React and Three.js that walks through four scenes: **Home → Skills →
